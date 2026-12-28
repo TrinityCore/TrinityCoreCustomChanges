@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2014 TrinityCore <http://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -25,4 +25,11 @@ void WorldPackets::GameObject::GameObjUse::Read()
 void WorldPackets::GameObject::GameObjReportUse::Read()
 {
     _worldPacket >> Guid;
+}
+
+WorldPacket const* WorldPackets::GameObject::GameObjectDespawn::Write()
+{
+    _worldPacket << ObjectGUID;
+
+    return &_worldPacket;
 }
